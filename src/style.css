@@ -33,3 +33,4 @@ dialog.pal{width:min(520px,92vw);margin:12vh auto 0;background:#0b1226;color:var
 footer{margin-top:90px;border-top:1px solid var(--line);padding:28px 0;color:#8794b8}footer a{margin-right:14px}:focus-visible{outline:2px solid var(--b);outline-offset:2px}
 .rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.btn,.glass{transition:none}html{scroll-behavior:auto}}
+[hidden]{display:none!important}input[type=checkbox]{width:auto;margin:0 8px 0 0}

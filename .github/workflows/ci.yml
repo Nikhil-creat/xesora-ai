@@ -11,6 +11,7 @@ jobs:
         with: {node-version: "22"}
       - run: pip install pillow fastapi httpx python-multipart
       - run: python build.py
+      - run: python scripts/check-site.py
       - run: for f in functions/*.js functions/api/*.js; do node --check "$f"; done
       - run: node scripts/test-functions.mjs
       - run: cd backend && SITE_DIR=../dist python -c "from app.main import app; print('api ok')"
