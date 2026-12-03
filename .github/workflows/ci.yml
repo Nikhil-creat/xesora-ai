@@ -1,0 +1,16 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install pillow fastapi httpx python-multipart
+      - run: python build.py
+      - run: for f in functions/*.js functions/api/*.js; do node --check "$f"; done
+      - run: node scripts/test-functions.mjs
+      - run: cd backend && SITE_DIR=../dist python -c "from app.main import app; print('api ok')"

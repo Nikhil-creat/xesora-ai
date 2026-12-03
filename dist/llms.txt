@@ -10,6 +10,7 @@
 - [Contact](https://xesora-ai.dev/contact/): Contact Nikhil Chary Sriramoju in Thorrur, Telangana for AI, RAG and full-stack engineering work, internships and collaborations.
 - [Retrieval evaluation](https://xesora-ai.dev/evals/): Run a live retrieval evaluation and compare BM25 against hybrid search on hit rate and mean reciprocal rank.
 - [Privacy](https://xesora-ai.dev/privacy/): What Xesora AI collects and where your questions and images go: no cookies, no analytics, no accounts.
+- [Developer docs](https://xesora-ai.dev/developers/): Xesora AI REST API: streaming chat, vision, ingestion and evaluation endpoints with curl examples and a live health check.
 
 ## Optional
 - [GitHub](https://github.com/Nikhil-creat)
