@@ -4,7 +4,7 @@ const on=(id,out,fn)=>$(id)?.addEventListener('submit',async e=>{e.preventDefaul
 const src=s=>'sources: '+s.map(v=>v.title+' ('+v.score+')').join(', ');let H=[];const T=[],LG={en:'en-IN',te:'te-IN',hi:'hi-IN'};
 function handle(t,d){if(t==='plan')add('trace',d.step);else if(t==='sources')add('trace',src(d));else if(t==='token')$('out').textContent+=d;else if(t==='done')add('trace','done in '+d.ms+' ms'+(d.cached?' (cached)':''));else if(t==='error')throw new Error(d.detail)}
 on('chat','out',async()=>{const q=$('q').value,lang=$('lang').value;sh('out','');$('trace').replaceChildren();add('trace','request sent');
-const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,stream:true,history:H,lang})});
+const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,stream:true,history:H,lang,agent:!!$('agt')?.checked})});
 if((r.headers.get('content-type')||'').includes('event-stream')){const rd=r.body.getReader(),dc=new TextDecoder();let b='';
 for(;;){const{done,value}=await rd.read();if(done)break;b+=dc.decode(value,{stream:true});let i;while((i=b.indexOf('\n\n'))>=0){const ev=b.slice(0,i);b=b.slice(i+2);const m=/^event: (\w+)\ndata: ([\s\S]*)$/.exec(ev);if(m)handle(m[1],JSON.parse(m[2]))}}}
 else{const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.detail||'Request failed');d.plan.forEach(p=>add('trace',p));sh('out',d.answer);if(d.sources.length)add('trace',src(d.sources))}

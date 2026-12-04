@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.0.0
+- Fixed mobile layout: nav and footer links now wrap, no horizontal overflow or zoomed-out page
+- Mobile tab bar, safe-area padding, install button, manifest shortcuts
+- Workers-native deploy: worker.js routes /api, wrangler.toml serves dist with a 404 page
+- LLM tool-calling planner (beta) with guardrail on tool output
+- KV is optional: cache falls back to memory, ingestion needs KV
+- Structured logs without question text; size-budget check and wrangler dry-run in CI
+
 ## 4.0.0
 - Weather (Open-Meteo) and Wikipedia tools; Wikipedia fallback when the knowledge base has no match
 - Telugu, Hindi and English answers and voice
@@ -8,13 +16,7 @@
 - Copy, share and export conversation; COOP header
 
 ## 3.0.0
-- Multi-turn memory with follow-up query expansion
-- Cross-encoder reranking (bge-reranker-base) with automatic fallback
-- Chunked document ingestion and text file upload (up to 20,000 characters)
-- Currency tool alongside the calculator
-- Voice input and read-aloud
-- Three-way evaluation: BM25, hybrid, hybrid + rerank
-- Site checker in CI: h1, title, description, canonical, alt text, broken links
+- Multi-turn memory, cross-encoder reranking, chunked ingestion, currency tool, voice, three-way evals, site checker in CI
 
 ## 2.0.0
 - Streaming agent, guardrails, answer cache, PWA, CI, developer docs

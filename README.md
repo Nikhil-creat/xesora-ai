@@ -4,8 +4,8 @@ Agentic hybrid-RAG and CNN vision platform by Nikhil Chary Sriramoju. MIT licens
 ## Features
 v4: weather and Wikipedia tools, Telugu/Hindi, AI Studio (FLUX.1), knowledge map. Streaming agent with guardrails, calculator tool and answer cache; BM25 + embeddings hybrid RAG with citations; ResNet-50 vision on Workers AI; token-protected ingestion; evals dashboard; PWA; CI.
 
-## Deploy free on Cloudflare Pages
-Build command empty, output `dist`. Bindings: Workers AI as `AI`, KV as `KB`. Secrets: `GROQ_API_KEY`, `ADMIN_TOKEN` (optional `GROQ_MODEL`).
+## Deploy free on Cloudflare Workers
+`wrangler.toml` serves `dist/` and routes `/api/*` through `worker.js`. Deploy command `npx wrangler deploy`. Secrets: `GROQ_API_KEY`, `ADMIN_TOKEN` (optional `GROQ_MODEL`). Persistent knowledge base: create a KV namespace and run `scripts/enable-kv.sh <id>`.
 
 ## Docker (lite: BM25, optional MobileNetV3)
 `docker compose up --build` then http://localhost:8000

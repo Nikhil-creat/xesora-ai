@@ -3,6 +3,7 @@ export async function onRequestPost({request,env}){
   if(limited(request,10))return json({detail:'Too many requests. Try again in a minute.'},429);
   if(!env.ADMIN_TOKEN)return json({detail:'Ingestion is disabled. Set ADMIN_TOKEN to enable it.'},503);
   if(request.headers.get('Authorization')!=='Bearer '+env.ADMIN_TOKEN)return json({detail:'Invalid token.'},401);
+  if(!env.KB)return json({detail:'The knowledge base is read-only until a KV namespace is bound as KB.'},503);
   let b;try{b=await request.json()}catch{return json({detail:'Invalid JSON.'},400)}
   const title=String(b.title||'').trim(),text=String(b.text||'').trim();
   if(title.length<2||title.length>80||text.length<20||text.length>20000)return json({detail:'Title 2-80 and text 20-20000 characters required.'},422);

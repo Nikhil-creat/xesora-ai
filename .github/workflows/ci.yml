@@ -12,6 +12,8 @@ jobs:
       - run: pip install pillow fastapi httpx python-multipart
       - run: python build.py
       - run: python scripts/check-site.py
+      - run: python scripts/size-budget.py
       - run: for f in functions/*.js functions/api/*.js; do node --check "$f"; done
       - run: node scripts/test-functions.mjs
       - run: cd backend && SITE_DIR=../dist python -c "from app.main import app; print('api ok')"
+      - run: npm install --ignore-scripts && npx wrangler deploy --dry-run --outdir=.wrangler-out

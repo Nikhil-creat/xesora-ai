@@ -1,1 +1,1 @@
-{"name":"xesora-ai","version":"4.0.0","private":true,"type":"module"}
+{"name":"xesora-ai","version":"5.0.0","private":true,"type":"module","scripts":{"build":"python3 build.py","test":"node scripts/test-functions.mjs","deploy":"wrangler deploy"},"devDependencies":{"wrangler":"^4"}}

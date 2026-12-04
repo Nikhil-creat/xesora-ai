@@ -1,0 +1,15 @@
+name = "xesora-ai"
+main = "worker.js"
+compatibility_date = "2025-11-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "404-page"
+run_worker_first = ["/api/*"]
+
+[ai]
+binding = "AI"
+
+[observability]
+enabled = true

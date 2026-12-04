@@ -3,8 +3,8 @@ export const json=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{'
 const tok=s=>s.toLowerCase().match(/[a-z0-9]+/g)||[];
 export const embed=async(env,t)=>(await env.AI.run('@cf/baai/bge-small-en-v1.5',{text:t})).data;
 export async function load(env){
-  let d=await env.KB.get('docs','json');
-  if(!d){const v=await embed(env,SEED.map(s=>s[0]+'. '+s[1]));d=SEED.map((s,i)=>({title:s[0],text:s[1],v:v[i]}));await env.KB.put('docs',JSON.stringify(d))}
+  let d=await kv(env).get('docs','json');
+  if(!d){const v=await embed(env,SEED.map(s=>s[0]+'. '+s[1]));d=SEED.map((s,i)=>({title:s[0],text:s[1],v:v[i]}));await kv(env).put('docs',JSON.stringify(d))}
   return d}
 function bm25(q,docs){const T=docs.map(d=>tok(d.title+' '+d.text)),N=T.length,avg=T.reduce((a,t)=>a+t.length,0)/N,df={};
   T.forEach(t=>new Set(t).forEach(w=>df[w]=(df[w]||0)+1));
@@ -50,3 +50,6 @@ export function pca2(V){const n=V.length,d=V[0].length,mu=Array(d).fill(0);V.for
       const nr=Math.hypot(...nw)||1;w=nw.map(x=>x/nr)}
     comp.push(w)}
   return X.map(r=>comp.map(w=>r.reduce((s,x,i)=>s+x*w[i],0)))}
+
+const mem=new Map();
+export const kv=env=>env.KB||{get:async(k,t)=>{const v=mem.get(k);return v==null?null:t==='json'?JSON.parse(v):v},put:async(k,v)=>{mem.set(k,v)}};

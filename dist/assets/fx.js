@@ -9,7 +9,9 @@ const dl=document.createElement('dialog');dl.className='pal';dl.setAttribute('ar
 const pq=dl.querySelector('input'),pl=dl.querySelector('ul');
 const render=()=>{const q=pq.value.toLowerCase();pl.replaceChildren(...L.filter(v=>v[0].toLowerCase().includes(q)).map(v=>{const li=document.createElement('li'),a=document.createElement('a');a.href=v[1];a.textContent=v[0];if(v[1][0]!=='/')a.rel='noopener';li.appendChild(a);return li}))};
 const open=()=>{pq.value='';render();dl.showModal();pq.focus()};
-document.getElementById('kbd')?.addEventListener('click',open);
+document.getElementById('kbd')?.addEventListener('click',open);document.getElementById('menu')?.addEventListener('click',open);
+let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;const b=document.getElementById('inst');if(b)b.hidden=false});
+document.getElementById('inst')?.addEventListener('click',async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;document.getElementById('inst').hidden=true});
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();open()}});
 pq.addEventListener('input',render);pq.addEventListener('keydown',e=>{if(e.key==='Enter')pl.querySelector('a')?.click()});dl.addEventListener('click',e=>{if(e.target===dl)dl.close()});
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))})();
