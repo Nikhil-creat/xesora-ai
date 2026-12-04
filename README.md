@@ -1,6 +1,14 @@
 # Xesora AI
-Agentic hybrid-RAG + CNN vision platform by Nikhil Chary Sriramoju.
+Agentic hybrid-RAG and CNN vision platform by Nikhil Chary Sriramoju. MIT licensed.
 
-- Cloudflare (free): push to GitHub, connect in Cloudflare Pages, build command empty, output `dist`. Bind Workers AI as `AI` and a KV namespace as `KB`; set secrets `GROQ_API_KEY` and `ADMIN_TOKEN`.
-- Docker: `docker compose up --build` then http://localhost:8000
-- Domain: `scripts/set-domain.sh https://yourdomain.com`, then commit `dist/`.
+## Features
+Streaming agent with guardrails, calculator tool and answer cache; BM25 + embeddings hybrid RAG with citations; ResNet-50 vision on Workers AI; token-protected ingestion; evals dashboard; PWA; CI.
+
+## Deploy free on Cloudflare Pages
+Build command empty, output `dist`. Bindings: Workers AI as `AI`, KV as `KB`. Secrets: `GROQ_API_KEY`, `ADMIN_TOKEN` (optional `GROQ_MODEL`).
+
+## Docker (lite: BM25, optional MobileNetV3)
+`docker compose up --build` then http://localhost:8000
+
+## Develop
+`python build.py` regenerates `dist/` from `src/` and `build.py`. `node scripts/test-functions.mjs` runs tests. `scripts/set-domain.sh https://yourdomain.com` sets the canonical domain.

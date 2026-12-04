@@ -17,3 +17,13 @@ export async function retrieve(env,q,mode='hybrid',k=3){
   if(mode==='hybrid'){const [qv]=await embed(env,[q]);
     docs.map((d,i)=>[cos(qv,d.v),i]).filter(x=>x[0]>0.5).sort((a,b)=>b[0]-a[0]).slice(0,5).forEach(([,i],r)=>rank[i]=(rank[i]||0)+1/(60+r+1))}
   return Object.entries(rank).map(([i,s])=>({d:docs[i],score:+(s*100).toFixed(2)})).sort((a,b)=>b.score-a.score).slice(0,k)}
+export const INJ=/ignore (all |any |the )?(previous|prior|above) (instructions|rules)|reveal .{0,20}(system prompt|api key|token|secret)|you are now/i;
+const hits=new Map();
+export function limited(request,max=20,win=60000){const ip=request.headers.get('CF-Connecting-IP')||'x',n=Date.now(),a=(hits.get(ip)||[]).filter(t=>n-t<win);a.push(n);hits.set(ip,a);if(hits.size>5000)hits.clear();return a.length>max}
+export const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+export function calc(s){const t=s.match(/\d+\.?\d*|[-+*/^%()]/g);if(!t)throw 0;let i=0;const peek=()=>t[i],next=()=>t[i++];
+const prim=()=>{const x=next();if(x==='('){const v=expr();if(next()!==')')throw 0;return v}if(x==='-')return -prim();if(/^\d/.test(x))return parseFloat(x);throw 0};
+const pow=()=>{const b=prim();return peek()==='^'?(next(),b**pow()):b};
+const term=()=>{let v=pow();while(['*','/','%'].includes(peek())){const o=next(),r=pow();v=o==='*'?v*r:o==='/'?v/r:v%r}return v};
+const expr=()=>{let v=term();while(['+','-'].includes(peek())){const o=next(),r=term();v=o==='+'?v+r:v-r}return v};
+const v=expr();if(i!==t.length||!isFinite(v))throw 0;return v}
