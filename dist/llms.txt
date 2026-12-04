@@ -11,6 +11,8 @@
 - [Retrieval evaluation](https://xesora-ai.dev/evals/): Run a live retrieval evaluation and compare BM25 against hybrid search on hit rate and mean reciprocal rank.
 - [Privacy](https://xesora-ai.dev/privacy/): What Xesora AI collects and where your questions and images go: no cookies, no analytics, no accounts.
 - [Developer docs](https://xesora-ai.dev/developers/): Xesora AI REST API: streaming chat, vision, ingestion and evaluation endpoints with curl examples and a live health check.
+- [AI Studio](https://xesora-ai.dev/studio/): Generate images from text with FLUX.1 on Cloudflare Workers AI. Protected by an owner token to keep the free allowance safe.
+- [Knowledge map](https://xesora-ai.dev/map/): See the knowledge base as a 2D map. Passages are bge-small embeddings projected with PCA so related ideas sit close together.
 
 ## Optional
 - [GitHub](https://github.com/Nikhil-creat)

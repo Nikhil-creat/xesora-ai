@@ -39,3 +39,14 @@ export function chunk(t,n=700){const ps=t.split(/\n{2,}/).map(p=>p.trim()).filte
   for(const p of ps){if(p.length>n){if(cur){out.push(cur);cur=''}for(let i=0;i<p.length;i+=n-100)out.push(p.slice(i,i+n));continue}
     if(cur&&(cur+'\n\n'+p).length>n){out.push(cur);cur=p}else cur=cur?cur+'\n\n'+p:p}
   if(cur)out.push(cur);return out}
+const WX={0:'clear sky',1:'mainly clear',2:'partly cloudy',3:'overcast',45:'fog',48:'rime fog',51:'light drizzle',53:'drizzle',55:'dense drizzle',61:'light rain',63:'rain',65:'heavy rain',71:'light snow',73:'snow',75:'heavy snow',80:'rain showers',81:'heavy showers',82:'violent showers',95:'thunderstorm',96:'thunderstorm with hail',99:'severe thunderstorm with hail'};
+export const wx=c=>WX[c]||'unknown conditions';
+export function pca2(V){const n=V.length,d=V[0].length,mu=Array(d).fill(0);V.forEach(v=>v.forEach((x,i)=>mu[i]+=x/n));
+  const X=V.map(v=>v.map((x,i)=>x-mu[i])),comp=[];
+  for(let c=0;c<2;c++){let w=Array.from({length:d},(_,i)=>Math.sin(i+1+c*7));
+    for(let it=0;it<30;it++){const t=X.map(r=>r.reduce((s,x,i)=>s+x*w[i],0));let nw=Array(d).fill(0);
+      X.forEach((r,j)=>r.forEach((x,i)=>nw[i]+=x*t[j]));
+      comp.forEach(p=>{const dot=nw.reduce((s,x,i)=>s+x*p[i],0);nw=nw.map((x,i)=>x-dot*p[i])});
+      const nr=Math.hypot(...nw)||1;w=nw.map(x=>x/nr)}
+    comp.push(w)}
+  return X.map(r=>comp.map(w=>r.reduce((s,x,i)=>s+x*w[i],0)))}
