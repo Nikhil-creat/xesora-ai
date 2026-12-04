@@ -71,4 +71,10 @@ def ev():
         r=[KB[i][0] for _,i in search(q,6)]
         h1+=bool(r and r[0]==t);h3+=t in r[:3];mrr+=1/(r.index(t)+1) if t in r else 0
     n=len(EVAL);return {"n":n,"results":[{"mode":"bm25","hit1":round(h1/n,2),"hit3":round(h3/n,2),"mrr":round(mrr/n,2)}]}
+@app.post("/api/feedback")
+async def feedback(req:Request):
+    try:b=await req.json()
+    except Exception:raise HTTPException(400,"Invalid JSON.")
+    if b.get("rating") not in(1,-1):raise HTTPException(422,"Rating must be 1 or -1.")
+    return {"ok":True}
 app.mount("/",StaticFiles(directory=os.getenv("SITE_DIR","dist"),html=True),name="site")

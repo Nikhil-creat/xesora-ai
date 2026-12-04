@@ -13,6 +13,8 @@
 - [Developer docs](https://xesora-ai.dev/developers/): Xesora AI REST API: streaming chat, vision, ingestion and evaluation endpoints with curl examples and a live health check.
 - [AI Studio](https://xesora-ai.dev/studio/): Generate images from text with FLUX.1 on Cloudflare Workers AI. Protected by an owner token to keep the free allowance safe.
 - [Knowledge map](https://xesora-ai.dev/map/): See the knowledge base as a 2D map. Passages are bge-small embeddings projected with PCA so related ideas sit close together.
+- [Security and trust](https://xesora-ai.dev/security/): How Xesora AI handles data, which controls protect it, the known limits, and how to report a vulnerability.
+- [Changelog](https://xesora-ai.dev/changelog/): Release notes for Xesora AI: every feature, fix and change shipped in each version of the platform.
 
 ## Optional
 - [GitHub](https://github.com/Nikhil-creat)

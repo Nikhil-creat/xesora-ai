@@ -22,3 +22,5 @@ assert.equal((await worker.fetch(new Request('https://x/api/health'),{...env,...
 assert.equal((await worker.fetch(new Request('https://x/api/nope'),{...env,...AS},cx)).status,404);
 assert.equal((await worker.fetch(new Request('https://x/api/eval',{method:'POST'}),{...env,...AS},cx)).status,405);
 assert.equal(await(await worker.fetch(new Request('https://x/'),AS,cx)).text(),'asset');console.log('planner tool-calling and worker routing ok')
+assert.equal((await worker.fetch(new Request('https://x/api/feedback',{method:'POST',body:JSON.stringify({rating:1})}),{...env,...AS},cx)).status,200);
+assert.equal((await worker.fetch(new Request('https://x/api/feedback',{method:'POST',body:JSON.stringify({rating:5})}),{...env,...AS},cx)).status,422);console.log('feedback endpoint ok')

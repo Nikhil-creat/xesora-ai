@@ -29,4 +29,8 @@ for f in sorted(D.rglob("*.html")):
         if l.startswith(("http","mailto:","#","data:")):continue
         t=D/l.split("#")[0].split("?")[0].lstrip("/")
         if not(t.is_file() or (t/"index.html").is_file()):bad.append(n+": broken link "+l)
+import json
+for j in("openapi.json","manifest.webmanifest"):
+    try:json.loads((D/j).read_text())
+    except Exception:bad.append(j+": invalid JSON")
 print("\n".join(bad) or "site checks passed");sys.exit(1 if bad else 0)

@@ -59,7 +59,7 @@ export async function run(env,q,hist,lang,emit,agent=false){
   if(!hits.length){await emit('plan',{step:'no knowledge-base match, trying the Wikipedia tool'});
     try{if(await wikiAnswer(q.replace(/^(who|what|when|where|why|how)\s+(is|are|was|were|does|do|did)\s+(the\s+)?/i,'').replace(/\?$/,''),emit))return emit('done',ms())}catch{}
     await emit('token','I could not find that in the knowledge base or on Wikipedia. Try asking about RAG, the CNN, Docker, security or the agent.');return emit('done',ms())}
-  const sources=hits.map(h=>({title:h.d.title,score:h.score}));await emit('sources',sources);
+  const sources=hits.map(h=>({title:h.d.title,score:h.score,snippet:h.d.text.slice(0,160)}));await emit('sources',sources);
   let ans='',ok=false;
   if(env.GROQ_API_KEY){
     try{await emit('plan',{step:'generate with Groq (streaming)'});

@@ -1,15 +1,19 @@
 (()=>{const $=id=>document.getElementById(id),sh=(id,t)=>{$(id).textContent=t},add=(id,t)=>{const l=document.createElement('li');l.textContent=t;$(id).appendChild(l)};
 const req=async(u,o)=>{const r=await fetch(u,o),d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.detail||'Request failed');return d};
-const on=(id,out,fn)=>$(id)?.addEventListener('submit',async e=>{e.preventDefault();try{await fn()}catch(x){sh(out,x.message)}});
+const on=(id,out,fn)=>$(id)?.addEventListener('submit',async e=>{e.preventDefault();try{await fn()}catch(x){sh(out,x.message)}finally{$(out)?.classList.remove('live')}});
 const src=s=>'sources: '+s.map(v=>v.title+' ('+v.score+')').join(', ');let H=[];const T=[],LG={en:'en-IN',te:'te-IN',hi:'hi-IN'};
-function handle(t,d){if(t==='plan')add('trace',d.step);else if(t==='sources')add('trace',src(d));else if(t==='token')$('out').textContent+=d;else if(t==='done')add('trace','done in '+d.ms+' ms'+(d.cached?' (cached)':''));else if(t==='error')throw new Error(d.detail)}
-on('chat','out',async()=>{const q=$('q').value,lang=$('lang').value;sh('out','');$('trace').replaceChildren();add('trace','request sent');
+function showSrc(s){const u=$('srcs');if(!u)return;u.replaceChildren(...s.map((v,i)=>{const li=document.createElement('li'),b=document.createElement('strong');b.textContent='['+(i+1)+'] '+v.title;li.appendChild(b);if(v.snippet){const p=document.createElement('span');p.textContent=' '+v.snippet;li.appendChild(p)}return li}))}
+function handle(t,d){if(t==='plan')add('trace',d.step);else if(t==='sources'){add('trace',src(d));showSrc(d)}else if(t==='token')$('out').textContent+=d;else if(t==='done')add('trace','done in '+d.ms+' ms'+(d.cached?' (cached)':''));else if(t==='error')throw new Error(d.detail)}
+on('chat','out',async()=>{const q=$('q').value,lang=$('lang').value;sh('out','');$('trace').replaceChildren();$('srcs')?.replaceChildren();$('out').classList.add('live');add('trace','request sent');
 const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,stream:true,history:H,lang,agent:!!$('agt')?.checked})});
 if((r.headers.get('content-type')||'').includes('event-stream')){const rd=r.body.getReader(),dc=new TextDecoder();let b='';
 for(;;){const{done,value}=await rd.read();if(done)break;b+=dc.decode(value,{stream:true});let i;while((i=b.indexOf('\n\n'))>=0){const ev=b.slice(0,i);b=b.slice(i+2);const m=/^event: (\w+)\ndata: ([\s\S]*)$/.exec(ev);if(m)handle(m[1],JSON.parse(m[2]))}}}
-else{const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.detail||'Request failed');d.plan.forEach(p=>add('trace',p));sh('out',d.answer);if(d.sources.length)add('trace',src(d.sources))}
+else{const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.detail||'Request failed');d.plan.forEach(p=>add('trace',p));sh('out',d.answer);if(d.sources.length){add('trace',src(d.sources));showSrc(d.sources)}}
 const a=$('out').textContent;if(a){H.push({role:'user',content:q},{role:'assistant',content:a});H=H.slice(-6);T.push({role:'You',content:q},{role:'Xesora',content:a});$('q').value='';
 if($('spk')?.checked&&'speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(a);u.lang=LG[lang];speechSynthesis.speak(u)}}});
+document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{$('q').value=b.dataset.q;$('chat').requestSubmit()}));
+const fb=r=>fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rating:r,lang:$('lang').value})}).then(x=>add('trace',x.ok?'thanks for the feedback':'feedback not available')).catch(()=>add('trace','feedback not available'));
+$('up')?.addEventListener('click',()=>fb(1));$('down')?.addEventListener('click',()=>fb(-1));
 $('clr')?.addEventListener('click',()=>{H=[];sh('out','');$('trace').replaceChildren();window.speechSynthesis?.cancel()});
 $('cp')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').textContent);add('trace','answer copied')}catch{add('trace','copy not available in this browser')}});
 if(navigator.share&&$('shr')){$('shr').hidden=false;$('shr').addEventListener('click',()=>navigator.share({title:'Xesora AI',text:$('out').textContent}).catch(()=>{}))}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.0.0
+- Premium 3D UI: interactive rotating globe, tilt and spotlight cards, isometric architecture stack, aurora, scroll progress and view transitions
+- Motion switch and reduced-motion support; command palette actions
+- Example prompt chips, source snippets, streaming caret and answer feedback
+- Security and changelog pages, OpenAPI 3.1 spec and a new social image
+
 ## 5.0.0
 - Fixed mobile layout: nav and footer links now wrap, no horizontal overflow or zoomed-out page
 - Mobile tab bar, safe-area padding, install button, manifest shortcuts

@@ -5,8 +5,9 @@ import * as image from './functions/api/image.js';
 import * as evals from './functions/api/eval.js';
 import * as map from './functions/api/map.js';
 import * as health from './functions/api/health.js';
+import * as feedback from './functions/api/feedback.js';
 import {json} from './functions/_lib.js';
-const R={'/api/chat':{POST:chat.onRequestPost},'/api/vision':{POST:vision.onRequestPost},'/api/ingest':{POST:ingest.onRequestPost},'/api/image':{POST:image.onRequestPost},'/api/eval':{GET:evals.onRequestGet},'/api/map':{GET:map.onRequestGet},'/api/health':{GET:health.onRequestGet}};
+const R={'/api/chat':{POST:chat.onRequestPost},'/api/vision':{POST:vision.onRequestPost},'/api/ingest':{POST:ingest.onRequestPost},'/api/image':{POST:image.onRequestPost},'/api/eval':{GET:evals.onRequestGet},'/api/map':{GET:map.onRequestGet},'/api/health':{GET:health.onRequestGet},'/api/feedback':{POST:feedback.onRequestPost}};
 export default{async fetch(request,env,ctx){
   const p=new URL(request.url).pathname.replace(/\/$/,''),r=R[p];
   if(r){const h=r[request.method]||(request.method==='HEAD'&&r.GET);if(!h)return json({detail:'Method not allowed.'},405);
