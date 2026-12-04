@@ -23,7 +23,7 @@ app=FastAPI(title="Xesora AI",docs_url=None,redoc_url=None)
 @app.middleware("http")
 async def sec(req:Request,call):
     r=await call(req)
-    r.headers.update({"X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY","Referrer-Policy":"strict-origin-when-cross-origin","Strict-Transport-Security":"max-age=31536000; includeSubDomains","Permissions-Policy":"camera=(), microphone=(), geolocation=()","Content-Security-Policy":"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'"})
+    r.headers.update({"X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY","Referrer-Policy":"strict-origin-when-cross-origin","Strict-Transport-Security":"max-age=31536000; includeSubDomains","Permissions-Policy":"camera=(), microphone=(self), geolocation=()","Content-Security-Policy":"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'"})
     if req.url.path.startswith("/assets/"):r.headers["Cache-Control"]="public, max-age=86400"
     return r
 @app.get("/api/health")
@@ -54,14 +54,16 @@ EVAL=[("How does the agent decide what to do","Agentic routing"),("How are passa
 def reindex():
     global DOCS,AVG,DF
     DOCS=[tok(t+" "+x) for t,x in KB];AVG=sum(map(len,DOCS))/len(DOCS);DF=collections.Counter(w for d in DOCS for w in set(d))
-class Doc(BaseModel):title:str=Field(min_length=2,max_length=80);text:str=Field(min_length=20,max_length=5000)
+class Doc(BaseModel):title:str=Field(min_length=2,max_length=80);text:str=Field(min_length=20,max_length=20000)
 @app.post("/api/ingest")
 async def ingest(d:Doc,req:Request):
     t=os.getenv("ADMIN_TOKEN")
     if not t:raise HTTPException(503,"Ingestion is disabled. Set ADMIN_TOKEN to enable it.")
     if req.headers.get("authorization")!="Bearer "+t:raise HTTPException(401,"Invalid token.")
-    if len(KB)>=200:raise HTTPException(413,"Knowledge base is full.")
-    KB.append((d.title,d.text));reindex();return {"ok":True,"documents":len(KB)}
+    parts=[d.text[i:i+700] for i in range(0,len(d.text),600)]
+    if len(KB)+len(parts)>200:raise HTTPException(413,"Knowledge base is full (200 passages).")
+    for n,p in enumerate(parts,1):KB.append((d.title+(" (part %d/%d)"%(n,len(parts)) if len(parts)>1 else ""),p))
+    reindex();return {"ok":True,"documents":len(KB),"added":len(parts)}
 @app.get("/api/eval")
 def ev():
     h1=h3=mrr=0

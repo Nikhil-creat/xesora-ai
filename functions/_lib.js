@@ -11,7 +11,7 @@ function bm25(q,docs){const T=docs.map(d=>tok(d.title+' '+d.text)),N=T.length,av
   return T.map((t,i)=>{const c={};t.forEach(w=>c[w]=(c[w]||0)+1);
     return [tok(q).reduce((s,w)=>s+(c[w]?Math.log(1+(N-df[w]+.5)/(df[w]+.5))*c[w]*2.2/(c[w]+1.2*(.25+.75*t.length/avg)):0),0),i]})}
 const cos=(a,b)=>{let s=0,x=0,y=0;for(let i=0;i<a.length;i++){s+=a[i]*b[i];x+=a[i]*a[i];y+=b[i]*b[i]}return s/Math.sqrt(x*y||1)};
-export async function retrieve(env,q,mode='hybrid',k=3){
+async function base(env,q,mode='hybrid',k=3){
   const docs=await load(env),rank={};
   bm25(q,docs).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).forEach(([,i],r)=>rank[i]=1/(60+r+1));
   if(mode==='hybrid'){const [qv]=await embed(env,[q]);
@@ -27,3 +27,15 @@ const pow=()=>{const b=prim();return peek()==='^'?(next(),b**pow()):b};
 const term=()=>{let v=pow();while(['*','/','%'].includes(peek())){const o=next(),r=pow();v=o==='*'?v*r:o==='/'?v/r:v%r}return v};
 const expr=()=>{let v=term();while(['+','-'].includes(peek())){const o=next(),r=term();v=o==='+'?v+r:v-r}return v};
 const v=expr();if(i!==t.length||!isFinite(v))throw 0;return v}
+
+export async function retrieve(env,q,mode='hybrid',k=3){
+  if(mode!=='rerank')return base(env,q,mode,k);
+  const c=await base(env,q,'hybrid',6);let out=c.slice(0,k);out.reranked=false;
+  if(c.length>1){try{const r=await env.AI.run('@cf/baai/bge-reranker-base',{query:q,contexts:c.map(x=>({text:x.d.title+'. '+x.d.text})),top_k:k});
+    const o=(r.response||[]).filter(x=>Number.isInteger(x.id)&&c[x.id]);
+    if(o.length){out=o.map(x=>({d:c[x.id].d,score:+x.score.toFixed(3)}));out.reranked=true}}catch{}}
+  return out}
+export function chunk(t,n=700){const ps=t.split(/\n{2,}/).map(p=>p.trim()).filter(Boolean),out=[];let cur='';
+  for(const p of ps){if(p.length>n){if(cur){out.push(cur);cur=''}for(let i=0;i<p.length;i+=n-100)out.push(p.slice(i,i+n));continue}
+    if(cur&&(cur+'\n\n'+p).length>n){out.push(cur);cur=p}else cur=cur?cur+'\n\n'+p:p}
+  if(cur)out.push(cur);return out}
