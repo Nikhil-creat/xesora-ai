@@ -1,0 +1,16 @@
+# Xesora AI
+
+> Agentic RAG and CNN vision platform, deployed as one Docker container. Built by Nikhil Chary Sriramoju.
+
+## Pages
+- [Agentic intelligence that cites its sources](https://xesora-ai.dev/): Xesora AI is a production-ready agentic platform combining RAG, CNN vision and Docker deployment, built by Nikhil Chary Sriramoju.
+- [Live platform](https://xesora-ai.dev/platform/): Ask the Xesora agent a question and watch it plan, retrieve cited passages and answer. Upload an image to classify it with the CNN.
+- [Architecture](https://xesora-ai.dev/architecture/): How Xesora AI is built: FastAPI gateway, agent router, BM25 RAG, MobileNetV3 CNN, Docker hardening and what ships next.
+- [Credentials](https://xesora-ai.dev/credentials/): Education, internships and certifications of Nikhil Chary Sriramoju: B.Tech CSE, ML Engineer Intern, NASSCOM, IBM SkillsBuild and Reliance Foundation.
+- [Contact](https://xesora-ai.dev/contact/): Contact Nikhil Chary Sriramoju in Thorrur, Telangana for AI, RAG and full-stack engineering work, internships and collaborations.
+- [Retrieval evaluation](https://xesora-ai.dev/evals/): Run a live retrieval evaluation and compare BM25 against hybrid search on hit rate and mean reciprocal rank.
+- [Privacy](https://xesora-ai.dev/privacy/): What Xesora AI collects and where your questions and images go: no cookies, no analytics, no accounts.
+
+## Optional
+- [GitHub](https://github.com/Nikhil-creat)
+- [LinkedIn](https://in.linkedin.com/in/nikhil-chary-sriramoju-95041b38a)
